@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview – Relay console</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a href="#/" class="brand">Relay</a>
+  <button type="button" class="menu-btn" aria-expanded="true" aria-controls="nav" onclick="toggleNav(this)">Tap to explore</button>
+  <nav aria-label="Main">
+    <ul class="nav" id="nav">
+      <li><a href="#/">Overview</a></li>
+      <li><a href="#/search">Search</a></li>
+      <li><a href="#/settings">Settings</a></li>
+      <li><a href="#/tickets">Tickets</a></li>
+    </ul>
+  </nav>
+  <a href="#/demo" class="cta">Request demo</a>
+</header>
+<main id="main" tabindex="-1"><div id="view"></div></main>
+<p id="announcer" class="visually-hidden" role="status"></p>
+<div id="toast" class="toast" role="status"></div>
+<dialog id="handoff" aria-labelledby="handoff-title"></dialog>
+<script src="app.js"></script>
+</body>
+</html>

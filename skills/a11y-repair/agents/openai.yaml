@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility Repair"
+  short_description: "Make a web project usable by disabled people, then prove it"
+  default_prompt: "Use $a11y-repair on this project: audit and fix every route and shared component for screen reader, keyboard, low vision, colour blind, Deaf, motor, cognitive and vestibular needs, verify by behaviour, and report who gains what."

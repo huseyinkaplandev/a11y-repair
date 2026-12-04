@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">
+  <a href="#/" class="brand">Relay</a>
+  <button class="menu-btn" aria-label="Open menu" onclick="toggleNav()">Tap to explore</button>
+  <ul class="nav" id="nav">
+    <li><a href="#/">Overview</a></li>
+    <li><a href="#/search">Search</a></li>
+    <li><a href="#/settings">Settings</a></li>
+    <li><a href="#/tickets">Tickets</a></li>
+  </ul>
+  <a href="#/demo" class="cta"><button>Request demo</button></a>
+</div>
+<div id="view"></div>
+<div id="toast" class="toast"></div>
+<div id="overlay" class="overlay"></div>
+<script src="app.js"></script>
+</body>
+</html>

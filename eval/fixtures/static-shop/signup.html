@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top">
+    <div class="logo"><img src="logo.svg"></div>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="signup.html">Join</a>
+    </div>
+  </div>
+  <div class="content">
+    <div class="title">Join the club</div>
+    <form id="signup" novalidate>
+      <input id="name" placeholder="Full name">
+      <input id="email" placeholder="Email">
+      <input id="phone" placeholder="Phone">
+      <div class="hint">Fields in red are required</div>
+      <div class="error" id="err"></div>
+      <div class="btn" id="submit">Sign up</div>
+    </form>
+    <div id="done" class="toast" style="display:none">Thanks, you are in!</div>
+    <div class="timer">This form expires in <span id="t">60</span> seconds.</div>
+  </div>
+  <script>
+    const err = document.getElementById('err');
+    let left = 60;
+    setInterval(() => {
+      left--; document.getElementById('t').textContent = left;
+      if (left <= 0) { document.getElementById('signup').reset(); left = 60; }
+    }, 1000);
+    document.getElementById('submit').onclick = () => {
+      const email = document.getElementById('email');
+      const name = document.getElementById('name');
+      name.style.borderColor = name.value ? '' : 'red';
+      email.style.borderColor = email.value.includes('@') ? '' : 'red';
+      if (!name.value || !email.value.includes('@')) { err.textContent = 'Please fix the red fields'; return; }
+      err.textContent = '';
+      const d = document.getElementById('done');
+      d.style.display = 'block';
+      setTimeout(() => (d.style.display = 'none'), 2000);
+    };
+  </script>
+</body>
+</html>

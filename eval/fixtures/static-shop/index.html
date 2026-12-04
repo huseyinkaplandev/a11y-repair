@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top">
+    <div class="logo"><img src="logo.svg"></div>
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <div class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="signup.html">Join</a>
+      <a href="#" onclick="openCart(); return false;">Cart</a>
+    </div>
+    <div class="cart-count" id="cart-count">0</div>
+  </div>
+
+  <div class="content">
+    <div class="title">Trail Pantry</div>
+    <div class="subtitle">Snacks for long walks</div>
+
+    <div class="carousel" id="carousel">
+      <div class="slide active"><img src="slide1.svg"><span>Autumn mix is back</span></div>
+      <div class="slide"><img src="slide2.svg"><span>Free shipping this week</span></div>
+    </div>
+
+    <div class="section-title">Products</div>
+    <div class="products">
+      <div class="card">
+        <img src="nuts.svg">
+        <div class="name">Salted nuts</div>
+        <div class="stock in"></div>
+        <div class="btn" onclick="addToCart('nuts')">Add</div>
+        <span class="icon-btn" onclick="fav(this)"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z" fill="currentColor"/></svg></span>
+      </div>
+      <div class="card">
+        <img src="bar.svg">
+        <div class="name">Oat bar</div>
+        <div class="stock out"></div>
+        <div class="btn" onclick="addToCart('bar')">Add</div>
+        <span class="icon-btn" onclick="fav(this)"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z" fill="currentColor"/></svg></span>
+      </div>
+    </div>
+
+    <div class="section-title">How we pack</div>
+    <video src="pack.mp4" autoplay muted loop width="320"></video>
+    <p class="faint">Our recipes come from the old <i>Wanderküche</i> tradition. <a href="about.html">Click here</a> to read more.</p>
+
+    <div class="section-title">Order your list</div>
+    <ul class="sortable" id="sortable">
+      <li draggable="true">Nuts</li>
+      <li draggable="true">Oat bar</li>
+      <li draggable="true">Dried fruit</li>
+    </ul>
+
+    <table class="prices">
+      <tr><td>Item</td><td>Price</td></tr>
+      <tr><td>Salted nuts</td><td>4 EUR</td></tr>
+      <tr><td>Oat bar</td><td>2 EUR</td></tr>
+    </table>
+  </div>
+
+  <div class="overlay" id="cart" style="display:none">
+    <div class="panel">
+      <div class="panel-title">Your cart</div>
+      <div id="cart-items">Empty</div>
+      <input placeholder="Discount code" tabindex="1">
+      <div class="close" onclick="closeCart()">x</div>
+    </div>
+  </div>
+
+  <div class="footer">2026 Trail Pantry</div>
+  <script src="app.js"></script>
+</body>
+</html>

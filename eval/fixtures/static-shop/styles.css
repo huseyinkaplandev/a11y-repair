@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #333; background: #fff; }
+*:focus { outline: none; }
+.top { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #1e2a38; width: 1000px; }
+.logo img { height: 28px; }
+.nav a { color: #8a96a3; text-decoration: none; margin-right: 12px; }
+.menu-toggle { color: #fff; cursor: pointer; font-size: 20px; }
+.cart-count { color: #fff; background: #e33; border-radius: 9px; padding: 0 6px; }
+.content { padding: 16px; width: 1000px; }
+.title { font-size: 32px; font-weight: 700; }
+.subtitle { color: #aaa; }
+.section-title { font-size: 20px; font-weight: 600; margin-top: 24px; }
+.carousel { position: relative; height: 120px; overflow: hidden; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }
+.slide.active { opacity: 1; }
+.slide img { width: 100%; height: 120px; object-fit: cover; }
+.slide span { position: absolute; left: 12px; bottom: 12px; color: #fff; }
+.products { display: flex; gap: 16px; }
+.card { border: 1px solid #eee; padding: 12px; width: 220px; animation: pop 1s infinite alternate; }
+@keyframes pop { from { transform: scale(1); } to { transform: scale(1.03); } }
+.card img { width: 100%; height: 80px; }
+.stock { width: 10px; height: 10px; border-radius: 50%; }
+.stock.in { background: #2a2; }
+.stock.out { background: #d22; }
+.btn { display: inline-block; background: #7fb8ff; color: #fff; padding: 6px 12px; cursor: pointer; }
+.icon-btn { cursor: pointer; color: #c33; padding: 0; }
+.faint { color: #b5b5b5; }
+.sortable li { cursor: grab; padding: 4px; border: 1px dashed #ccc; margin: 4px 0; width: 200px; }
+.prices td { border: 1px solid #ddd; padding: 4px 8px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); }
+.panel { background: #fff; width: 320px; margin: 80px auto; padding: 16px; position: relative; }
+.close { position: absolute; right: 8px; top: 4px; cursor: pointer; }
+input { display: block; margin: 8px 0; padding: 6px; border: 1px solid #ddd; }
+.hint { color: #e66; font-size: 11px; }
+.error { color: #f55; }
+.toast { position: fixed; bottom: 16px; right: 16px; background: #222; color: #fff; padding: 8px; }
+.footer { color: #ccc; padding: 16px; }

@@ -1,0 +1,16 @@
+{
+  "name": "a11y-repair-eval",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Behaviour scorers for the a11y-repair agent skill test projects.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "score:shop": "node score.mjs",
+    "score:spa": "node score-spa.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2"
+  }
+}
