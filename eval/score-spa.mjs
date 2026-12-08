@@ -317,6 +317,36 @@ const tabUntil = async (page, test, max = 40) => {
   await ctx.close();
 }
 
+// ---------- strict: retry success and failure paths ----------
+// Opt-in (--strict) so the published 33-check scores stay comparable.
+// Focus and announcement are separate checks: a passing focus check is not proof of spoken output.
+// The fixture's failure path is switched on with window.__retryFail (set before load).
+if (process.argv.includes('--strict')) {
+  for (const outcome of ['success', 'failure']) {
+    const fail = outcome === 'failure';
+    const { ctx, page } = await open('', {});
+    await page.addInitScript((f) => { window.__retryFail = f; }, fail);
+    await page.goto(base + '#/tickets'); await page.reload(); await page.waitForTimeout(200);
+    const row = await page.evaluate(() => document.querySelector('[id^=row-]')?.id);
+    const btn = page.getByRole('button', { name: /retry/i }).first();
+    await btn.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(1300);
+    await check(`retry-${outcome}-focus`, 'keyboard', `After a ${outcome === 'success' ? 'successful' : 'failed'} retry, focus is on that row's Retry control`, async () => {
+      const r = await page.evaluate((rowId) => {
+        const el = document.activeElement;
+        const name = (el?.getAttribute('aria-label') || el?.textContent || '').trim();
+        return { name: name.slice(0, 40), inRow: !!(rowId && el?.closest('#' + rowId)) };
+      }, row);
+      return { pass: r.inRow && /retry/i.test(r.name), note: JSON.stringify(r) };
+    });
+    await check(`retry-${outcome}-result`, 'screen reader', `The ${outcome} result itself is announced, not only progress`, async () => {
+      const live = await liveText(page);
+      const re = fail ? /fail|error|could ?n[o']t|try again/i : /done|complete|succe|sent|resolved/i;
+      return { pass: re.test(live), note: live.slice(0, 80) };
+    });
+    await ctx.close();
+  }
+}
+
 // ---------- 320px reflow ----------
 {
   const { ctx, page } = await open('#/settings', { viewport: { width: 320, height: 700 } });

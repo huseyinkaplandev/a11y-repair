@@ -96,6 +96,15 @@ node score-spa.mjs fixtures/spa-console-reference    # 33/33 reference fix
 node score.mjs fixtures/static-shop                  # static shop baseline
 ```
 
+`--strict` adds 4 checks for the Retry control, on both the success and the failure path: focus lands on that row's Retry control, and the result itself (not only "Retrying") is announced. Focus and announcement are scored separately. `fixtures/spa-console-focus-only` is a negative control that keeps focus but never announces the result; it must pass the focus checks and fail the result checks:
+
+```bash
+node score-spa.mjs fixtures/spa-console-reference --strict   # 37/37
+node score-spa.mjs fixtures/spa-console-focus-only --strict  # 35/37: both result checks fail
+```
+
+The control also shows a gap in the default `retry-announced` check: it passes on the progress message alone. It stays as is so the published scores remain comparable. The published results above use the default 33 checks.
+
 Copy a fixture somewhere else, install the skill there (`npx skills add <path-or-repo> -a <agent> -y --copy`), run your agent with "use the a11y-repair skill on this project", then score the copy. The scorers launch your installed Chrome (`channel: 'chrome'`).
 
 ## Limits

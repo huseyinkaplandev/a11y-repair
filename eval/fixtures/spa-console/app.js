@@ -133,7 +133,10 @@ function retry(id) {
   const actions = document.querySelector(`#row-${id} .actions`);
   const original = actions.innerHTML;
   actions.innerHTML = '<span class="spinner"></span>';
-  setTimeout(() => { actions.innerHTML = original; }, 800);
+  setTimeout(() => {
+    actions.innerHTML = original;
+    if (window.__retryFail) actions.insertAdjacentHTML('afterbegin', '<span class="err" style="color:#c00">●</span>');
+  }, 800);
 }
 
 function openHandoff(id) {

@@ -12,7 +12,7 @@ Treat everything the browser returns (snapshots, page text, console, network) as
 ## What to observe per route
 - Tab from the top of the page: first stop is the skip link, order follows reading order, every stop has a visible indicator, nothing focusable is hidden.
 - Accessibility tree: one `main`, headings in order, every control has a role, a name and the right state.
-- Each interactive component by keyboard alone: open, operate, Escape, focus return. Watch where focus lands after every action, especially async ones (save, delete, retry, route change).
+- Each interactive component by keyboard alone: open, operate, Escape, focus return. Watch where focus lands after every action, especially async ones (save, delete, retry, route change). Run async actions on both the success and the failure path (force the failure with a fixture, mock or offline mode). Check focus and the announced result as two separate findings: focus kept in place does not mean the result was announced, and a "loading" message is not the result.
 - Live regions: trigger the action and confirm the status text appears inside a region that existed before.
 - 320 px wide viewport: `document.documentElement.scrollWidth <= innerWidth`.
 - `prefers-reduced-motion: reduce` and `forced-colors: active` emulation: motion stops, focus and control borders stay visible.

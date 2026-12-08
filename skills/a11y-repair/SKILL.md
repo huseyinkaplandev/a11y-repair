@@ -2,7 +2,7 @@
 name: a11y-repair
 description: Make an existing web project usable by disabled people, then prove it. Audits and fixes the whole project for screen reader, keyboard, low vision, colour blindness, Deaf and hard-of-hearing, motor, cognitive, vestibular and seizure needs against WCAG 2.2 AA; adds the missing pieces (skip link, landmarks, labels, live regions, focus management, captions wiring, reduced motion, pause controls, non-drag alternatives) and reports what each group gains and what still needs a human. Use for "make this accessible", "a11y", "WCAG", "screen reader support", "erişilebilirlik", or any accessibility audit or fix.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Accessibility Repair

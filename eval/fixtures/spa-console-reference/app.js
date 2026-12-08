@@ -174,7 +174,8 @@ function retry(id, button) {
     button.removeAttribute('aria-busy');
     button.textContent = 'Retry';
     button.focus();
-    announce(`Ticket ${id} retry done`);
+    if (window.__retryFail) announce(`Ticket ${id} retry failed. Try again.`);
+    else announce(`Ticket ${id} retry done`);
   }, 800);
 }
 
